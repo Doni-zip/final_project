@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — Social</title>
+
+<style>
+:root {
+  --bg: #0b0f14;
+  --bg-soft: #111827;
+  --card: #0f1624;
+  --border: 1px solid rgba(255,255,255,.08);
+  --text: #e5e7eb;
+  --text-dim: #9ca3af;
+  --accent: #1d9bf0;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui;
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  width: min(420px, 100% - 24px);
+  background: var(--card);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.logo {
+  text-align: center;
+  font-weight: 900;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+input {
+  padding: 12px;
+  background: var(--bg-soft);
+  border: var(--border);
+  border-radius: 12px;
+  color: var(--text);
+}
+
+.btn {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="logo">Social</div>
+  <div class="subtitle">Вход в аккаунт</div>
+
+  <form method="post" class="form">
+    {% csrf_token %}
+    <div class="field">
+      <label>Имя пользователя</label>
+      <input type="text" name="username" required>
+    </div>
+
+    <div class="field">
+      <label>Пароль</label>
+      <input type="password" name="password" required>
+    </div>
+
+    <button class="btn" type="submit">Войти</button>
+  </form>
+
+  <div class="footer">
+    Нет аккаунта?
+    <a href="{% url 'register' %}">Регистрация</a>
+  </div>
+</div>
+
+</body>
+</html>

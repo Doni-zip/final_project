@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регистрация — Social</title>
+
+<style>
+:root {
+  --bg: #0b0f14;
+  --bg-soft: #111827;
+  --card: #0f1624;
+  --border: 1px solid rgba(255,255,255,.08);
+  --text: #e5e7eb;
+  --text-dim: #9ca3af;
+  --accent: #1d9bf0;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, Segoe UI, Roboto;
+  display: grid;
+  place-items: center;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===== CARD ===== */
+.card {
+  width: min(420px, 100% - 24px);
+  background: var(--card);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.logo {
+  text-align: center;
+  font-weight: 900;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+/* ===== FORM ===== */
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg-soft);
+  border: var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+input::placeholder {
+  color: var(--text-dim);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* RESPONSIVE */
+@media (max-width: 420px) {
+  .card { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="logo">Social</div>
+  <div class="subtitle">Создание аккаунта</div>
+
+  <form class="form" method="post">
+  {% csrf_token %}
+
+    <div class="field">
+      <label>Имя пользователя</label>
+      <input type="text" name="username" placeholder="username">
+    </div>
+
+    <div class="field">
+      <label>Пароль</label>
+      <input type="password" name="password1" placeholder="••••••••">
+    </div>
+
+    <div class="field">
+      <label>Повторите пароль</label>
+      <input type="password" name="password1" placeholder="••••••••">
+    </div>
+
+    <button class="btn" type="submit">Зарегистрироваться</button>
+
+
+  <div class="footer">
+    Уже есть аккаунт?
+    <a href="{% url 'login' %}">Войти</a>
+  </div>
+</div>
+
+{% if error %}
+  <div style="
+    margin-bottom:14px;
+    padding:10px;
+    border-radius:10px;
+    background:rgba(239,68,68,.15);
+    color:#f87171;
+    text-align:center;
+    font-size:14px;
+  ">
+    {{ error }}
+  </div>
+{% endif %}
+
+
+</body>
+</html>
